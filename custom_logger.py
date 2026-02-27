@@ -12,9 +12,7 @@ class BinaryFilter(logging.Filter):
 
 def get_logger(log_file: str, repo_url: str) -> logging.Logger:
     # Create a custom formatter
-    formatter = logging.Formatter('%(asctime)s - %(levelname)s - {repo_url} - %(message)s'.format(
-        repo_url=repo_url,
-    ))
+    formatter = logging.Formatter(f'%(asctime)s - %(levelname)s - {repo_url} - %(message)s')
 
     # Create a file handler
     file_handler = logging.FileHandler(log_file)
