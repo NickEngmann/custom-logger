@@ -30,8 +30,8 @@ def get_logger(log_file: str, repo_url: str) -> logging.Logger:
     console_binary_filter = BinaryFilter()  # Create an instance of the filter for console
     console_handler.addFilter(console_binary_filter)  # Add the filter to the console handler
 
-    # Create a logger and set the log level
-    logger = logging.getLogger()
+    # Create a logger with a unique name and set the log level
+    logger = logging.getLogger('custom_logger_unique')
     logger.setLevel(logging.DEBUG)
 
     # Add the file handler to the logger
