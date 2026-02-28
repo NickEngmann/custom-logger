@@ -6,8 +6,10 @@ class BinaryFilter(logging.Filter):
         # Check if the log message contains binary data
         if isinstance(record.msg, bytes):
             return False  # Skip logging binary data
-        elif "STREAM" in record.msg:
-            return False  # Skip logging binary data to the console
+        # Convert message to string for checking
+        msg_str = str(record.msg)
+        if "STREAM" in msg_str:
+            return False  # Skip logging messages containing STREAM
         return True  # Allow logging text data
 
 def get_logger(log_file: str, repo_url: str) -> logging.Logger:
