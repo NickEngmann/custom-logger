@@ -31,7 +31,8 @@ def get_logger(log_file: str, repo_url: str) -> logging.Logger:
     console_handler.addFilter(console_binary_filter)  # Add the filter to the console handler
 
     # Create a logger and set the log level
-    logger = logging.getLogger()
+    # Use a unique logger name to avoid conflicts with pytest's logging
+    logger = logging.getLogger('custom_logger_unique')
     logger.setLevel(logging.DEBUG)
 
     # Add the file handler to the logger
