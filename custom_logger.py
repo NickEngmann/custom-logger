@@ -1,12 +1,13 @@
 # custom_logger.py
 import logging
+import os
 
 class BinaryFilter(logging.Filter):
     def filter(self, record):
         # Check if the log message contains binary data
         if isinstance(record.msg, bytes):
             return False  # Skip logging binary data
-        elif "STREAM" in record.msg:
+        elif isinstance(record.msg, str) and "STREAM" in record.msg:
             return False  # Skip logging binary data to the console
         return True  # Allow logging text data
 
