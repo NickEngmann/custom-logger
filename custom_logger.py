@@ -6,6 +6,10 @@ class BinaryFilter(logging.Filter):
         # Check if the log message contains binary data
         if isinstance(record.msg, bytes):
             return False  # Skip logging binary data
+        elif record.msg is None:
+            return True  # Allow None messages
+        elif not isinstance(record.msg, str):
+            return True  # Allow non-string, non-bytes messages (int, dict, etc.)
         elif "STREAM" in record.msg:
             return False  # Skip logging binary data to the console
         return True  # Allow logging text data
