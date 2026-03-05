@@ -6,15 +6,15 @@ class BinaryFilter(logging.Filter):
         # Check if the log message contains binary data
         if isinstance(record.msg, bytes):
             return False  # Skip logging binary data
-        elif "STREAM" in record.msg:
+        elif isinstance(record.msg, str) and "STREAM" in record.msg:
             return False  # Skip logging binary data to the console
         return True  # Allow logging text data
 
-def get_logger(log_file: str, repo_url: str) -> logging.Logger:
-    # Create a custom formatter
-    formatter = logging.Formatter('%(asctime)s - %(levelname)s - {repo_url} - %(message)s'.format(
-        repo_url=repo_url,
-    ))
+def get_logger(log_file: str, repo_url: str, logger_name: str = "custom_logger") -> logging.Logger:
+    # Create a custom formatter with proper string interpolation
+    formatter = logging.Formatter(
+        f'%(asctime)s - %(levelname)s - {repo_url} - %(message)s'
+    )
 
     # Create a file handler
     file_handler = logging.FileHandler(log_file)
@@ -30,15 +30,17 @@ def get_logger(log_file: str, repo_url: str) -> logging.Logger:
     console_binary_filter = BinaryFilter()  # Create an instance of the filter for console
     console_handler.addFilter(console_binary_filter)  # Add the filter to the console handler
 
-    # Create a logger and set the log level
-    logger = logging.getLogger()
+    # Create a named logger instead of root logger to avoid conflicts
+    logger = logging.getLogger(logger_name)
     logger.setLevel(logging.DEBUG)
 
-    # Add the file handler to the logger
-    logger.addHandler(file_handler)
+    # Check if handlers already exist to avoid duplicates
+    if not logger.handlers:
+        # Add the file handler to the logger
+        logger.addHandler(file_handler)
 
-    # Add the console handler to the logger for debug and error levels
-    console_handler.setLevel(logging.DEBUG)
-    logger.addHandler(console_handler)
+        # Add the console handler to the logger for debug and error levels
+        console_handler.setLevel(logging.DEBUG)
+        logger.addHandler(console_handler)
 
     return logger
