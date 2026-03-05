@@ -6,8 +6,8 @@ class BinaryFilter(logging.Filter):
         # Check if the log message contains binary data
         if isinstance(record.msg, bytes):
             return False  # Skip logging binary data
-        elif "STREAM" in record.msg:
-            return False  # Skip logging binary data to the console
+        elif isinstance(record.msg, str) and "STREAM" in record.msg:
+            return False  # Skip logging STREAM messages
         return True  # Allow logging text data
 
 def get_logger(log_file: str, repo_url: str) -> logging.Logger:
@@ -38,7 +38,7 @@ def get_logger(log_file: str, repo_url: str) -> logging.Logger:
     logger.addHandler(file_handler)
 
     # Add the console handler to the logger for debug and error levels
-    console_handler.setLevel(logging.DEBUG)
     logger.addHandler(console_handler)
+    console_handler.setLevel(logging.DEBUG)
 
     return logger
