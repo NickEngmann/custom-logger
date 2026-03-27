@@ -1,4 +1,6 @@
 # custom-logger
+
+![Tests](https://github.com/NickEngmann/custom-logger/actions/workflows/test.yml/badge.svg)
 Custom Logger
 
 
@@ -17,4 +19,10 @@ logger = get_logger(log_file, repo_url)
 logger.debug('This is a debug message')
 logger.info('This is an info message')
 logger.error('This is an error message')
+```
+
+## Running Tests
+
+```bash
+pytest
 ```
